@@ -6,6 +6,8 @@ import com.GerenciadorDeFila.gerenciador_filas_online.dto.RegistroUsuarioDTO;
 import com.GerenciadorDeFila.gerenciador_filas_online.model.usuario.UserRole;
 import com.GerenciadorDeFila.gerenciador_filas_online.model.usuario.Usuario;
 import com.GerenciadorDeFila.gerenciador_filas_online.services.AuthService;
+import com.GerenciadorDeFila.gerenciador_filas_online.services.TokenService;
+
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,13 +19,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     @Autowired
     private AuthenticationManager authenticationManager;
     @Autowired
     private AuthService authService;
+    @Autowired
+    private TokenService tokenService;
 
     @PostMapping("/login")
     public ResponseEntity login(@Valid @RequestBody LoginRequestDTO data) {
@@ -31,8 +34,11 @@ public class AuthController {
         try {
             var usernamePassWord = new UsernamePasswordAuthenticationToken(data.getEmail(), data.getSenha());
             var auth = this.authenticationManager.authenticate(usernamePassWord);
-            return ResponseEntity.ok().build();
+            var usuario = (Usuario) auth.getPrincipal();
 
+            var token = tokenService.gerarToken(usuario);
+            var responseDTO = new LoginResponseDTO(usuario.getId(),usuario.getNome(), usuario.getEmail(), usuario.getRole(), token);
+            return ResponseEntity.ok(responseDTO);
         } catch (AuthenticationException e) {
 
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -44,7 +50,7 @@ public class AuthController {
     @PostMapping("/registro")
     public ResponseEntity registrarUsuario(@Valid @RequestBody RegistroUsuarioDTO registroDTO) {
         try {
-            Usuario usuario = authService.registrarUsuario(registroDTO,UserRole.USER);
+            Usuario usuario = authService.registrarUsuario(registroDTO, UserRole.USER);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("Usuário registrado com sucesso! " + usuario.getNome());
         } catch (RuntimeException e) {

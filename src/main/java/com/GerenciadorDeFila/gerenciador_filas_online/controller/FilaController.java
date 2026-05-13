@@ -36,7 +36,7 @@ public class FilaController {
             description = "Busca a senha de maior prioridade (Urgente > Preferencial > Normal) na fila para o serviço especificado, atualiza seu status para 'EM_ATENDIMENTO' e a associa ao atendente e caixa informados.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Senha chamada com sucesso"),
-                    @ApiResponse(responseCode = "400", description = "Dados da requisição inválidos"), // <-- Boa prática: adicionar resposta de erro
+                    @ApiResponse(responseCode = "400", description = "Dados da requisição inválidos"),
                     @ApiResponse(responseCode = "404", description = "Nenhuma senha encontrada na fila ou recurso (atendente, caixa, etc.) não encontrado")
             })
     public ResponseEntity<FilaControllerDTO> chamarProximaSenha(

@@ -1,0 +1,15 @@
+.nav-item .nav-link {
+  text-decoration: none;
+  font-size: 1rem;
+  color: #555; /* Cor de texto padrão */
+  padding: 8px 4px;
+  transition: all 0.2s ease-in-out;
+  border-bottom: 2px solid transparent; /* Borda invisível para evitar que o layout "pule" */
+  font-weight: 500;
+}
+
+.nav-item .nav-link.active,
+.nav-item .nav-link:hover {
+  color: #007bff; /* Cor azul primária no hover e quando ativo */
+  border-bottom-color: #007bff; /* Borda azul primária */
+}

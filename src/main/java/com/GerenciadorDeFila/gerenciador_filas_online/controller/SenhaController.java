@@ -27,6 +27,8 @@ public class SenhaController {
     public SenhaController(SenhaService senhaService) {
         this.senhaService = senhaService;
     }
+
+
     @PostMapping ("/gerar-senha")
     @Operation(summary = "Gerar uma nova senha",
             description = "Gera uma nova senha com base no serviço e na prioridade informados.",

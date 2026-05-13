@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "senha_chamada")
-@EqualsAndHashCode(callSuper = false, of = "id")
+@EqualsAndHashCode( of = "id")
 @Getter
 @Setter
 @AllArgsConstructor

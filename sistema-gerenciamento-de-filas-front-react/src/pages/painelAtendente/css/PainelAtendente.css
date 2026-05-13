@@ -1,0 +1,148 @@
+.atendente-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.selection-container,
+.call-panel {
+  width: 100%;
+  max-width: 900px;
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.selection-container h1 {
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.option-button {
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-button:hover {
+  background-color: #e0e0e0;
+  border-color: #ccc;
+}
+
+/* Call Panel Styles */
+.call-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.senha-display {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.senha-label {
+  font-size: 1rem;
+  color: #6c757d;
+}
+
+.senha-numero {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.senha-servico {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.senha-placeholder {
+  font-size: 1.5rem;
+  color: #6c757d;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-call,
+.btn-finish {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+.btn-call {
+  background-color: #28a745;
+}
+
+.btn-prioridade {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-normal {
+  background-color: #17a2b8;
+}
+
+.btn-finish {
+  background-color: #dc3545;
+}
+
+.error-message {
+  color: #dc3545;
+  font-weight: bold;
+}

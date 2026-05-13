@@ -1,0 +1,88 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-items {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* O container dos botões dentro da lista */
+.nav-item-btns {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+.btn-default {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #007bff;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #007bff;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none; /* Garante que o link não tenha sublinhado */
+}
+
+.btn-default:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-mobile {
+  display: none; /* Escondido em telas maiores */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Estilos para o menu mobile */
+@media (max-width: 768px) {
+  .nav-items {
+    display: none; /* Esconde os itens da navegação */
+    flex-direction: column;
+    position: absolute;
+    top: 65px; /* Altura da navbar */
+    left: 0;
+    width: 100%;
+    background-color: white;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .nav-items.open {
+    display: flex; /* Mostra o menu quando aberto */
+  }
+
+  .nav-item-btns {
+    flex-direction: column;
+    padding: 1rem 2rem;
+    gap: 1rem;
+  }
+
+  .nav-item-btns .btn-default {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .btn-mobile {
+    display: block; /* Mostra o botão de menu hamburguer */
+  }
+}

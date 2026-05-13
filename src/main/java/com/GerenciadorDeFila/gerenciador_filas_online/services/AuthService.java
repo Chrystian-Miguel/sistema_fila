@@ -30,7 +30,7 @@ public class AuthService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
         return usuarioRepository.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + username));
+               .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + username));
 
     }
 
@@ -49,10 +49,7 @@ public class AuthService implements UserDetailsService {
         return usuarioRepository.save(usuario);
     }
 
-    private String gerarToken(Usuario usuario) {
-        // Implementação simples de token - em produção use JWT
-        return "token_" + usuario.getId().toString() + "_" + System.currentTimeMillis();
-    }
+  
 
     public Optional<Usuario> buscarUsuarioPorEmail(String email) {
         return usuarioRepository.findByEmailAndAtivoTrue(email);

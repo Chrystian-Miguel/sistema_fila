@@ -40,11 +40,16 @@ public class Usuario implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-        if (this.role.equals(UserRole.ADMIN)) {
-            return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("ROLE_USER"));
-        } else {
+        if (this.role == null) {
             return List.of(new SimpleGrantedAuthority("ROLE_USER"));
-
+        }
+        switch (this.role) {
+            case ADMIN:
+                return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("ROLE_ATENDENTE"), new SimpleGrantedAuthority("ROLE_USER"));
+            case ATENDENTE:
+                return List.of(new SimpleGrantedAuthority("ROLE_ATENDENTE"), new SimpleGrantedAuthority("ROLE_USER"));
+            default:
+                return List.of(new SimpleGrantedAuthority("ROLE_USER"));
         }
     }
 
@@ -78,5 +83,7 @@ public class Usuario implements UserDetails {
     public boolean isEnabled() {
         return ativo;
     }
+
+
 
 }
