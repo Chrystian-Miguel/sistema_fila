@@ -5,7 +5,6 @@ import com.GerenciadorDeFila.gerenciador_filas_online.infra.exceptions.tratamend
 import com.GerenciadorDeFila.gerenciador_filas_online.mapper.FilaMapper;
 import com.GerenciadorDeFila.gerenciador_filas_online.model.*;
 import com.GerenciadorDeFila.gerenciador_filas_online.repository.SenhaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -23,7 +22,6 @@ public class FilaService {
     private final ChamarSenhasService entityFinderService;
     private final FilaMapper filaMapper;
 
-    @Autowired
     public FilaService(SenhaRepository senhaRepository,
                        ChamarSenhasService entityFinderService,
                        FilaMapper filaMapper ) {

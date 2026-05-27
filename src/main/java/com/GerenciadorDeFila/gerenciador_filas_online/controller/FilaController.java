@@ -7,7 +7,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +18,6 @@ public class FilaController {
 
     private final FilaService filaService;
 
-    @Autowired
     public FilaController(FilaService filaService) {
         this.filaService = filaService;
     }
@@ -100,6 +98,3 @@ public class FilaController {
         return ResponseEntity.ok(proximaSenha);
     }
 }
-
-
-

@@ -2,7 +2,6 @@ package com.GerenciadorDeFila.gerenciador_filas_online.infra.security;
 
 import java.io.IOException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -19,14 +18,16 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class SecurityFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private TokenService tokenService;
-    @Autowired
-    private AuthService authService;
+    private final TokenService tokenService;
+    private final AuthService authService;
+
+    public SecurityFilter(TokenService tokenService, AuthService authService) {
+        this.tokenService = tokenService;
+        this.authService = authService;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-
             throws ServletException, IOException {
         var token = this.recoverToken(request);
 

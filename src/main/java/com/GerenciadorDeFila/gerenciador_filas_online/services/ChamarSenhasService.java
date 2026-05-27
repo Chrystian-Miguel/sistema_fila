@@ -3,7 +3,6 @@ package com.GerenciadorDeFila.gerenciador_filas_online.services;
 import com.GerenciadorDeFila.gerenciador_filas_online.infra.exceptions.tratamendoDeErros.RecursoNaoEncontradoException;
 import com.GerenciadorDeFila.gerenciador_filas_online.model.*;
 import com.GerenciadorDeFila.gerenciador_filas_online.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,7 +16,6 @@ public class ChamarSenhasService {
     private final CaixaRepository caixaRepository;
     private final ServicoRepository servicoRepository;
 
-    @Autowired
     public ChamarSenhasService(StatusRepository statusRepository,
                                PrioridadeRepository prioridadeRepository,
                                AtendenteRepository atendenteRepository,

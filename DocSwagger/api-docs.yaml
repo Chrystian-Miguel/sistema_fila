@@ -1,0 +1,474 @@
+openapi: 3.1.0
+info:
+  title: Gerenciador de Filas Online API
+  version: v1
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+security:
+- bearerAuth: []
+tags:
+- name: Caixas
+  description: Endpoints para gerenciamento de caixas/guichês
+- name: Prioridades
+  description: Endpoints para gerenciamento de prioridades
+paths:
+  /api/senha/gerar-senha:
+    post:
+      tags:
+      - senha-controller
+      summary: Gerar uma nova senha
+      description: Gera uma nova senha com base no serviço e na prioridade informados.
+      operationId: gerarSenha
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NovaSenhaRequestDTO"
+        required: true
+      responses:
+        "200":
+          description: Senha gerada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/NovaSenhaRespostaDTO"
+        "404":
+          description: Falha ao tentar gerar a senha
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/NovaSenhaRespostaDTO"
+  /api/fila/chamar-proxima:
+    post:
+      tags:
+      - fila-controller
+      summary: Chama a próxima senha disponível para um serviço (com prioridade automática)
+      description: "Busca a senha de maior prioridade (Urgente > Preferencial > Normal)\
+        \ na fila para o serviço especificado, atualiza seu status para 'EM_ATENDIMENTO'\
+        \ e a associa ao atendente e caixa informados."
+      operationId: chamarProximaSenha
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChamarProximaSenhaRequestDTO"
+        required: true
+      responses:
+        "200":
+          description: Senha chamada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "400":
+          description: Dados da requisição inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "404":
+          description: "Nenhuma senha encontrada na fila ou recurso (atendente, caixa,\
+            \ etc.) não encontrado"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+  /api/fila/chamar-proxima-prioritaria:
+    post:
+      tags:
+      - fila-controller
+      summary: Chama a próxima senha disponível para um serviço (com prioridade Prioritaria)
+      description: "Busca a senha de maior prioridade (Urgente > Prioritaria) na fila\
+        \ para o serviço especificado, atualiza seu status para 'EM_ATENDIMENTO' e\
+        \ a associa ao atendente e caixa informados."
+      operationId: chamarProximaSenhaPrioritaria
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChamarProximaSenhaRequestDTO"
+        required: true
+      responses:
+        "200":
+          description: Senha chamada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "400":
+          description: Dados da requisição inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "404":
+          description: "Nenhuma senha (Prioritaria) encontrada na fila ou recurso\
+            \ (atendente, caixa, etc.) não encontrado"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+  /api/fila/chamar-proxima-normal:
+    post:
+      tags:
+      - fila-controller
+      summary: Chama a próxima senha disponível para um serviço (com prioridade normal)
+      description: "Busca a senha de maior prioridade (Urgente > normal) na fila para\
+        \ o serviço especificado, atualiza seu status para 'EM_ATENDIMENTO' e a associa\
+        \ ao atendente e caixa informados."
+      operationId: chamarProximaSenhaNormal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChamarProximaSenhaRequestDTO"
+        required: true
+      responses:
+        "200":
+          description: Senha chamada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "400":
+          description: Dados da requisição inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+        "404":
+          description: "Nenhuma senha (normal) encontrada na fila ou recurso (atendente,\
+            \ caixa, etc.) não encontrado"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/FilaControllerDTO"
+  /api/auth/registroadmin:
+    post:
+      tags:
+      - auth-controller
+      operationId: registrarUsuarioAdmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistroUsuarioDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/auth/registro:
+    post:
+      tags:
+      - auth-controller
+      operationId: registrarUsuario
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistroUsuarioDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/auth/login:
+    post:
+      tags:
+      - auth-controller
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequestDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/setores:
+    get:
+      tags:
+      - setor-controller
+      summary: Lista todos os setores cadastrados
+      operationId: getAllSetores
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SetorDTO"
+  /api/servicos/setor/{setorId}:
+    get:
+      tags:
+      - servico-controller
+      summary: Lista todos os serviços de um setor específico
+      operationId: getServicosBySetor
+      parameters:
+      - name: setorId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ServicoDTO"
+  /api/prioridades:
+    get:
+      tags:
+      - Prioridades
+      summary: Lista todas as prioridades cadastradas
+      operationId: getAllPrioridades
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PrioridadeDTO"
+  /api/fila/ultima-4-atendida:
+    get:
+      tags:
+      - fila-controller
+      operationId: getUltimasAtendidas
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FilaControllerDTO"
+  /api/caixas/setor/{setorId}:
+    get:
+      tags:
+      - Caixas
+      summary: Lista todos os caixas de um setor específico
+      operationId: getCaixasBySetor
+      parameters:
+      - name: setorId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CaixaDTO"
+  /api/auth/usuario/{email}:
+    get:
+      tags:
+      - auth-controller
+      operationId: buscarUsuario
+      parameters:
+      - name: email
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+components:
+  schemas:
+    NovaSenhaRequestDTO:
+      type: object
+      properties:
+        servicoId:
+          type: integer
+          format: int64
+        prioridade:
+          type: integer
+          format: int32
+          minimum: 0
+      required:
+      - prioridade
+      - servicoId
+    NovaSenhaRespostaDTO:
+      type: object
+      properties:
+        senha:
+          type: string
+        status:
+          type: string
+        dataDeCriacao:
+          type: string
+          format: date-time
+        servico:
+          type: string
+        Prioridade:
+          type: string
+    ChamarProximaSenhaRequestDTO:
+      type: object
+      description: "Objeto JSON contendo os IDs do atendente, caixa e serviço."
+      properties:
+        atendenteId:
+          type: integer
+          format: int64
+        caixaId:
+          type: integer
+          format: int64
+        servicoId:
+          type: integer
+          format: int64
+      required:
+      - atendenteId
+      - caixaId
+      - servicoId
+    FilaControllerDTO:
+      type: object
+      properties:
+        senha:
+          type: string
+        status:
+          type: string
+        prioridade:
+          type: string
+        setor:
+          type: string
+        nomeServico:
+          type: string
+        dataDeCriacao:
+          type: string
+          format: date-time
+        dataDeProcessamento:
+          type: string
+          format: date-time
+        dataDeConclusao:
+          type: string
+          format: date-time
+        atendidoPor:
+          type: string
+        nomeCaixa:
+          type: string
+    RegistroUsuarioDTO:
+      type: object
+      properties:
+        nome:
+          type: string
+          maxLength: 100
+          minLength: 2
+        email:
+          type: string
+          minLength: 1
+        senha:
+          type: string
+          maxLength: 2147483647
+          minLength: 6
+      required:
+      - email
+      - nome
+      - senha
+    LoginRequestDTO:
+      type: object
+      properties:
+        email:
+          type: string
+          minLength: 1
+        senha:
+          type: string
+          minLength: 1
+      required:
+      - email
+      - senha
+    SetorDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nome:
+          type: string
+        tag:
+          type: string
+        descricao:
+          type: string
+    ServicoDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        descricao:
+          type: string
+        tempoMedioAtendimento:
+          type: integer
+          format: int32
+        tag:
+          type: string
+        setorId:
+          type: integer
+          format: int64
+    PrioridadeDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nivel:
+          type: integer
+          format: int32
+        descricao:
+          type: string
+    AtendenteDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nome:
+          type: string
+        descricao:
+          type: string
+    CaixaDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        descricao:
+          type: string
+        setor:
+          $ref: "#/components/schemas/SetorDTO"
+        atendente:
+          $ref: "#/components/schemas/AtendenteDTO"
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
