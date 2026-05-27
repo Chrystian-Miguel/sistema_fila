@@ -6,7 +6,6 @@ import com.GerenciadorDeFila.gerenciador_filas_online.infra.exceptions.tratamend
 import com.GerenciadorDeFila.gerenciador_filas_online.mapper.FilaMapper;
 import com.GerenciadorDeFila.gerenciador_filas_online.model.*;
 import com.GerenciadorDeFila.gerenciador_filas_online.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,7 +23,6 @@ public class SenhaService {
     private final SetorRepository setorRepository;
     private final FilaMapper filaMapper;
 
-    @Autowired
     public SenhaService(SenhaRepository senhaRepository, ServicoRepository servicoRepository,
                         PrioridadeRepository prioridadeRepository, StatusRepository statusRepository,
                         SetorRepository setorRepository, FilaMapper filaMapper) {

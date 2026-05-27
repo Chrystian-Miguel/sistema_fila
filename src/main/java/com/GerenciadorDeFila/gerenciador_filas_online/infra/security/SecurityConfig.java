@@ -37,6 +37,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/prioridades/**").authenticated()
                         .requestMatchers("/api/caixas/**").authenticated()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll() // Libera acesso ao Swagger
+                        .requestMatchers("/v3/api-docs.yaml").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(customAuthenticationEntryPoint))

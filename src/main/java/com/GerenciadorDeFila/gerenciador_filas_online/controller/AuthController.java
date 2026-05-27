@@ -9,7 +9,6 @@ import com.GerenciadorDeFila.gerenciador_filas_online.services.AuthService;
 import com.GerenciadorDeFila.gerenciador_filas_online.services.TokenService;
 
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,15 +20,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
-    @Autowired
-    private AuthService authService;
-    @Autowired
-    private TokenService tokenService;
+    private final AuthenticationManager authenticationManager;
+    private final AuthService authService;
+    private final TokenService tokenService;
+
+    public AuthController(AuthenticationManager authenticationManager, AuthService authService, TokenService tokenService) {
+        this.authenticationManager = authenticationManager;
+        this.authService = authService;
+        this.tokenService = tokenService;
+    }
 
     @PostMapping("/login")
-    public ResponseEntity login(@Valid @RequestBody LoginRequestDTO data) {
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO data) {
 
         try {
             var usernamePassWord = new UsernamePasswordAuthenticationToken(data.getEmail(), data.getSenha());
@@ -48,7 +50,7 @@ public class AuthController {
     }
 
     @PostMapping("/registro")
-    public ResponseEntity registrarUsuario(@Valid @RequestBody RegistroUsuarioDTO registroDTO) {
+    public ResponseEntity<?> registrarUsuario(@Valid @RequestBody RegistroUsuarioDTO registroDTO) {
         try {
             Usuario usuario = authService.registrarUsuario(registroDTO, UserRole.USER);
             return ResponseEntity.status(HttpStatus.CREATED)
@@ -60,8 +62,7 @@ public class AuthController {
     }
 
     @PostMapping("/registroadmin")
-
-    public ResponseEntity registrarUsuarioAdmin(@Valid @RequestBody RegistroUsuarioDTO registroDTO) {
+    public ResponseEntity<?> registrarUsuarioAdmin(@Valid @RequestBody RegistroUsuarioDTO registroDTO) {
         try {
             Usuario usuario = authService.registrarUsuario(registroDTO, UserRole.ADMIN);
             return ResponseEntity.status(HttpStatus.CREATED)
@@ -76,7 +77,7 @@ public class AuthController {
     public ResponseEntity<?> buscarUsuario(@PathVariable String email) {
         try {
             return authService.buscarUsuarioPorEmail(email)
-                    .map(usuario -> ResponseEntity.ok(usuario))
+                    .map(ResponseEntity::ok)
                     .orElse(ResponseEntity.notFound().build());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
